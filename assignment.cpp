@@ -1,7 +1,6 @@
 #include <iostream>
 #include <string>
 using namespace std;
-
 class Ticket
 {
     protected:
@@ -19,9 +18,10 @@ class Ticket
             cout<<"Enter Distance (in km) : ";
             cin>>distance;
         }
-        virtual void calculateFare()
+        virtual float calculateFare()
         {
             fare = distance*1.0;
+            return fare;
         }
         void displayTicketInfo()
         {
@@ -29,7 +29,6 @@ class Ticket
             cout<<"Source: "<<source<<endl;
             cout<<"Destination: "<<desination<<endl;
             cout<<"Distance: "<<distance<<" km"<<endl;
-            cout<<"Fare: "<<fare<<" tk"<<endl;
         }
 };
 class TrainTicket:private Ticket
@@ -59,21 +58,19 @@ class TrainTicket:private Ticket
                     break;
             }
         }
-        void calculateFare()
+        float calculateFare()
         {
             fare = distance*1.0;
             if(coachType=="AC") fare += 200;
             else if(coachType=="Sleeper") fare += 100;
+            return fare;
         }
         void displayTrainTicket()
         {
             cout<<"\nTrain Ticket Details: \n";
-            cout<<"Ticket ID: "<<ticketID<<endl;
-            cout<<"Source: "<<source<<endl;
-            cout<<"Destination: "<<desination<<endl;
-            cout<<"Distance: "<<distance<<" km "<<endl;
+            displayTicketInfo();
             cout<<"Coach Type: "<<coachType<<endl;
-            cout<<"Fare: "<<fare<<" tk "<<endl;
+            cout<<"Fare: "<<calculateFare()<<" tk "<<endl;
             cout<<"------------------------------\n";
         }
     };
@@ -84,7 +81,7 @@ class TrainTicket:private Ticket
         public:
             void setFlightInfo()
             {
-                cout<<"Enter Flight Ticket Details: \n";
+                cout<<"\nEnter Flight Ticket Details: \n";
                 setTicketInfo();
                 int choose;
                 cout<<"1.Business\n2.Economy\nEnter Seat Class: ";
@@ -104,22 +101,20 @@ class TrainTicket:private Ticket
                 cout<<"Enter Luggage Weight (in kg) :";
                 cin>>luggageWeight;
             }
-            void calculateFare()
+            float calculateFare()
             {
                 fare = distance*25.0;
                 if(seatClass=="Business") fare += 20000;
                 if(luggageWeight > 20) fare += (luggageWeight-20)*5000;
+                return fare;
             }
             void displayFlightTicket()
             {
                 cout<<"\nFlight Ticket Details: \n";
-                cout<<"Ticket ID: "<<ticketID<<endl;
-                cout<<"Source: "<<source<<endl;
-                cout<<"Destination: "<<desination<<endl;
-                cout<<"Distance: "<<distance<<" km"<<endl;
+                displayTicketInfo();
                 cout<<"Seat Class: "<<seatClass<<endl;
                 cout<<"Luggage Weight: "<<luggageWeight<<endl;
-                cout<<"Fare: "<<fare<<" tk"<<endl;
+                cout<<"Fare: "<<calculateFare()<<" tk"<<endl;
                 cout<<"------------------------------\n";
             }
     };
@@ -128,14 +123,8 @@ class TrainTicket:private Ticket
         TrainTicket t;
         FlightTicket f;
         t.setTrainInfo();
-        t.calculateFare();
-        t.displayTrainTicket();
         f.setFlightInfo();
-        f.calculateFare();
+        t.displayTrainTicket();
         f.displayFlightTicket();
         return 0;
-    }
-
-        
-
-            
+    } 
